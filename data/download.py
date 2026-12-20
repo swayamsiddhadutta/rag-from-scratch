@@ -10,10 +10,12 @@ import sys
 import urllib.request
 from pathlib import Path
 
-# Official English text, Lok Sabha (Parliament of India) Digital Library.
+# Official English text, Legislative Department (Ministry of Law & Justice).
+# Listed as "The Constitution of India 2026 (English Version)" on
+# https://www.legislative.gov.in/documents/constitution-of-india/constitution-of-india-AjN2EjMtQWa
 DEFAULT_URL = (
-    "https://eparlib.sansad.in/bitstream/123456789/2982247/1/"
-    "29-05-27_Constitution_English_Final.pdf"
+    "https://www.legislative.gov.in/static/uploads/2025/07/"
+    "95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
 )
 OUT = Path(__file__).parent / "constitution_of_india.pdf"
 
