@@ -1,1 +1,1 @@
-# Shared helpers: PDF loading, chunking, LLM and embedding clients.
+"""Shared helpers used by every RAG technique in this repo."""

@@ -1,0 +1,224 @@
+[
+  {
+    "id": 1,
+    "question": "Which Article of the Constitution abolishes untouchability?",
+    "answer": "Article 17 abolishes untouchability and forbids its practice in any form.",
+    "articles": [
+      "17"
+    ],
+    "answer_keywords": [
+      "untouchability"
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What is the minimum age to be elected President of India?",
+    "answer": "35 years.",
+    "articles": [
+      "58"
+    ],
+    "answer_keywords": [
+      "35|thirty-five"
+    ]
+  },
+  {
+    "id": 3,
+    "question": "What is the minimum age to become a member of the Lok Sabha (House of the People)?",
+    "answer": "25 years.",
+    "articles": [
+      "84"
+    ],
+    "answer_keywords": [
+      "25|twenty-five"
+    ]
+  },
+  {
+    "id": 4,
+    "question": "What is the minimum age to become a member of the Rajya Sabha (Council of States)?",
+    "answer": "30 years.",
+    "articles": [
+      "84"
+    ],
+    "answer_keywords": [
+      "30|thirty"
+    ]
+  },
+  {
+    "id": 5,
+    "question": "What is the maximum number of members of the Council of States?",
+    "answer": "250 (up to 238 representatives of States and Union territories plus 12 nominated by the President).",
+    "articles": [
+      "80"
+    ],
+    "answer_keywords": [
+      "250|two hundred and fifty"
+    ]
+  },
+  {
+    "id": 6,
+    "question": "For which age group does the State have to provide free and compulsory education?",
+    "answer": "Children from six to fourteen years of age.",
+    "articles": [
+      "21A"
+    ],
+    "answer_keywords": [
+      "6|six",
+      "14|fourteen"
+    ]
+  },
+  {
+    "id": 7,
+    "question": "At what age does a judge of the Supreme Court retire?",
+    "answer": "65 years.",
+    "articles": [
+      "124"
+    ],
+    "answer_keywords": [
+      "65|sixty-five"
+    ]
+  },
+  {
+    "id": 8,
+    "question": "At what age does a judge of a High Court retire?",
+    "answer": "62 years.",
+    "articles": [
+      "217"
+    ],
+    "answer_keywords": [
+      "62|sixty-two"
+    ]
+  },
+  {
+    "id": 9,
+    "question": "Which Article gives Parliament the power to amend the Constitution?",
+    "answer": "Article 368.",
+    "articles": [
+      "368"
+    ],
+    "answer_keywords": [
+      "368"
+    ]
+  },
+  {
+    "id": 10,
+    "question": "Under which Article can the President proclaim a national emergency?",
+    "answer": "Article 352, on war, external aggression or armed rebellion.",
+    "articles": [
+      "352"
+    ],
+    "answer_keywords": [
+      "352"
+    ]
+  },
+  {
+    "id": 11,
+    "question": "What happens if the constitutional machinery fails in a State?",
+    "answer": "Under Article 356 the President can assume the functions of the State government (President's Rule).",
+    "articles": [
+      "356"
+    ],
+    "answer_keywords": [
+      "356"
+    ]
+  },
+  {
+    "id": 12,
+    "question": "Which Article deals with a financial emergency?",
+    "answer": "Article 360.",
+    "articles": [
+      "360"
+    ],
+    "answer_keywords": [
+      "360"
+    ]
+  },
+  {
+    "id": 13,
+    "question": "Which Article guarantees equality before the law?",
+    "answer": "Article 14: the State shall not deny any person equality before the law or the equal protection of the laws.",
+    "articles": [
+      "14"
+    ],
+    "answer_keywords": [
+      "equality before the law"
+    ]
+  },
+  {
+    "id": 14,
+    "question": "Can the State discriminate against a citizen on the basis of religion or caste?",
+    "answer": "No. Article 15 prohibits discrimination on grounds only of religion, race, caste, sex or place of birth.",
+    "articles": [
+      "15"
+    ],
+    "answer_keywords": [
+      "religion",
+      "caste"
+    ]
+  },
+  {
+    "id": 15,
+    "question": "Which Article protects life and personal liberty?",
+    "answer": "Article 21: no person shall be deprived of life or personal liberty except according to procedure established by law.",
+    "articles": [
+      "21"
+    ],
+    "answer_keywords": [
+      "procedure established by law"
+    ]
+  },
+  {
+    "id": 16,
+    "question": "Which Article lets a person move the Supreme Court directly to enforce fundamental rights?",
+    "answer": "Article 32, the right to constitutional remedies.",
+    "articles": [
+      "32"
+    ],
+    "answer_keywords": [
+      "32"
+    ]
+  },
+  {
+    "id": 17,
+    "question": "Where are the fundamental duties of citizens listed?",
+    "answer": "Article 51A, in Part IVA.",
+    "articles": [
+      "51A"
+    ],
+    "answer_keywords": [
+      "51A"
+    ]
+  },
+  {
+    "id": 18,
+    "question": "Who appoints the Comptroller and Auditor-General of India?",
+    "answer": "The President, under Article 148.",
+    "articles": [
+      "148"
+    ],
+    "answer_keywords": [
+      "President"
+    ]
+  },
+  {
+    "id": 19,
+    "question": "Which body conducts elections to Parliament and the State Legislatures?",
+    "answer": "The Election Commission, under Article 324.",
+    "articles": [
+      "324"
+    ],
+    "answer_keywords": [
+      "Election Commission"
+    ]
+  },
+  {
+    "id": 20,
+    "question": "Which Article defines a Money Bill?",
+    "answer": "Article 110.",
+    "articles": [
+      "110"
+    ],
+    "answer_keywords": [
+      "110"
+    ]
+  }
+]

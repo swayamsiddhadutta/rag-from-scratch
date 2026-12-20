@@ -14,13 +14,13 @@ great stress test for retrieval: exact article numbers reward keyword search, pa
 and "how does X relate to Y" questions reward graph-based approaches.
 
 - `python data/download.py` fetches the PDF into `data/` (see `data/README.md`)
-- `eval/questions.json` holds 15-20 questions with known answers and the source Article(s)
+- `eval/questions.json` holds 20 questions with known answers and the source Article(s)
 
 ## Roadmap
 
 | # | Folder | Technique | What it teaches | Status |
 |---|--------|-----------|-----------------|--------|
-| 01 | [`01-basic`](01-basic) | Naive vector RAG | Chunking, embeddings, vector store, top-k retrieval, prompt stuffing | Planned |
+| 01 | [`01-basic`](01-basic) | Naive vector RAG | Chunking, embeddings, vector store, top-k retrieval, prompt stuffing | Implemented |
 | 02 | [`02-hybrid`](02-hybrid) | Hybrid search (BM25 + vectors) | Why keyword search still matters; fusion (RRF) | Planned |
 | 03 | [`03-reranking`](03-reranking) | Retrieve-then-rerank | Cross-encoders vs bi-encoders; precision at the top | Planned |
 | 04 | [`04-query-rewriting`](04-query-rewriting) | Query rewriting (multi-query, HyDE) | Fixing bad questions before retrieval | Planned |
