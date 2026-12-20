@@ -1,0 +1,7 @@
+pypdf
+chromadb
+faiss-cpu
+openai
+google-genai
+rank-bm25
+python-dotenv
