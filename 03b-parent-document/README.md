@@ -65,7 +65,7 @@ Vector search had it in the top 5. **The reranker pushed it out**: that piece an
 
 ## Where it breaks (and what the next folders fix)
 
-- **It cannot expand what search never found.** #36 needs Article 356 and #30 does too, but no piece of it is in the top 5. The text never says "President's Rule". **04-query-rewriting** targets this.
+- **It cannot expand what is not in the top 5.** #36 and #30 both need Article 356. For #36 search does find it, but the reranker puts its best piece 10th, because the text never says "President's Rule". [**04-query-rewriting**](../04-query-rewriting/README.md) fixes #36.
 - **It does not follow references.** #23 needs Article 124, which Article 148 only hints at. **05-agentic** or **06-graph** can.
 - **More text is not always used.** On #34 the Money Bills clause was in the prompt every time and often left out of the answer. On #5 (12 + 238 members) the model declined to add the two numbers in two of the three runs, which never happened with pieces.
 - **Cost.** About 50% more context on average, and much more when a long Article is found.

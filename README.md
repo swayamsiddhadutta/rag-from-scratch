@@ -51,7 +51,7 @@ The **Article** (thick border) is the unit used for chunking and for citations.
 | 02 | [`02-hybrid`](02-hybrid) | Hybrid search (BM25 + vectors) | Why keyword search still matters; fusion (RRF) | Implemented |
 | 03 | [`03-reranking`](03-reranking) | Retrieve-then-rerank | Cross-encoders vs bi-encoders; precision at the top | Implemented |
 | 03b | [`03b-parent-document`](03b-parent-document) | Parent-document retrieval | Search small pieces, answer from whole Articles | Implemented |
-| 04 | [`04-query-rewriting`](04-query-rewriting) | Query rewriting (multi-query, HyDE) | Fixing bad questions before retrieval | Planned |
+| 04 | [`04-query-rewriting`](04-query-rewriting) | Query rewriting (rewording, HyDE) | Searching in the document's own words | Implemented |
 | 05 | [`05-agentic`](05-agentic) | Agentic RAG | LLM decides when/what to retrieve; tool use; multi-hop | Planned |
 | 06 | [`06-graph`](06-graph) | GraphRAG | Entity/relationship extraction; graph traversal for connected questions | Planned |
 
@@ -81,6 +81,8 @@ flowchart TD
     CE -->|"03 reranking: top 5"| Prompt
     CE -->|top 5| Par["Swap each piece for<br/>its whole Article"]
     Par -->|"03b parent-document"| Prompt
+    Q -.->|"04 only"| RW["LLM rewrites the question"]
+    RW -.->|"searched and reranked too"| CE
     Prompt --> LLM["LLM"] --> A["Answer with Article numbers"]
 ```
 
@@ -181,7 +183,7 @@ The first prompt only said: use the context, cite Articles, say you don't know i
 - The prompt was tuned on questions 21-32, so 8 new questions were asked afterwards. Two "I don't know" answers became correct ones, and one became an overreach: the passages do not say whether voting is a fundamental right, but the answer says it is not.
 - **A prompt reduces answers from memory but does not stop them.** On #31 the model still used the 44th Amendment from memory in one of two runs.
 
-### Whole Articles instead of pieces
+### Whole Articles, then query rewriting
 
 [`03b-parent-document`](03b-parent-document) finds pieces exactly as `03-reranking` does, then gives the LLM the whole Article each one came from. Four questions (33-36) were added because `03-reranking` fails on them. Three runs each, Article chunks, current prompt:
 
@@ -189,9 +191,11 @@ The first prompt only said: use the context, cite Articles, say you don't know i
 |-----------|--------------|---------------|---------------|
 | 03 Reranking | 20, 20, 20 / 20 | 9, 9, 9 / 12 | 0, 0, 0 / 4 |
 | 03b Parent-document | 19, 19, 20 / 20 | 9, 9, 9 / 12 | **2, 2, 2** / 4 |
+| 04 Query rewriting | 20, 20, 20 / 20 | 9, 9, 9 / 12 | **4, 3, 3** / 4 |
 
-- **It fixes answers built from half an Article, and nothing else.** The 32 earlier questions did not improve.
-- **It cannot help when the Article is never found**, as with #36 on President's Rule. That is a job for query rewriting.
+- **Whole Articles fix answers built from half an Article, and nothing else.** The 32 earlier questions did not improve.
+- **They cannot help when no piece of the Article makes the top 5**, as with #36 on President's Rule.
+- **[`04-query-rewriting`](04-query-rewriting) fixes that one** by also searching with a rewritten question, which names Article 356, then using whole Articles. Neither step is enough alone.
 
 ## License
 
