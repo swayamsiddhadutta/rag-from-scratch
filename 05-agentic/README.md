@@ -72,8 +72,14 @@ One run each. The first two were used while adjusting the prompt, the third was 
 | Tokens read | 1,300 | 4,700 |
 | Cost | $0.0003 | $0.0009 |
 
-Over the whole eval the agent read about 7,000 tokens and cost about $0.0012 per question. It is slower too, because every lookup is another LLM call plus a search with reranking, but that has not been timed properly yet.
+Over the whole eval the agent read about 7,000 tokens and cost about $0.0012 per question.
 
+| Time per answer, 10 questions, one run each | 04 Rewording | 05 Agentic |
+|---|---|---|
+| Median | 5.1 s | 9.8 s |
+| Fastest to slowest | 4.0 to 8.1 s | 6.6 to 15.4 s |
+
+So the agent takes about twice as long. Most of the extra time is spent waiting for the LLM, not searching: even with no lookups it added 1 to 3 seconds just to decide that nothing was missing, and with lookups it added 4 to 9. Measured on a laptop, one question at a time, on #2, 6, 10, 14, 18, 22, 23, 28, 31 and 34.
 
 - **Most lookups are wasted.** The agent looked something up in 91 of 108 runs, about twice per question, and only #23 and #30 clearly needed it. It even checks two more Articles for "Which Article abolishes untouchability?".
 - **A sensible next version** would use the agent only when a cheaper check says something is missing.

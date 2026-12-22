@@ -199,7 +199,7 @@ The first prompt only said: use the context, cite Articles, say you don't know i
 - **Whole Articles fix answers built from half an Article, and nothing else.** The 32 earlier questions did not improve.
 - **They cannot help when no piece of the Article makes the top 5**, as with #36 on President's Rule.
 - **[`04-query-rewriting`](04-query-rewriting) fixes that one** by also searching with a rewritten question, which names Article 356, then using whole Articles. Neither step is enough alone.
-- **[`05-agentic`](05-agentic) follows references.** For #23 it reads "as a Judge of the Supreme Court" in Article 148 and looks up Article 124. It is also slower, costs more, and most of its lookups are not needed.
+- **[`05-agentic`](05-agentic) follows references.** For #23 it reads "as a Judge of the Supreme Court" in Article 148 and looks up Article 124. It also takes about twice as long, costs about three times as much, and most of its lookups are not needed.
 
 ## License
 
