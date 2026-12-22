@@ -77,6 +77,28 @@ A comparison table across all techniques will live here as each one is completed
 | 02 Hybrid | 16/20 (80%) | 18/20 (90%) | Same models and chunks, questions 1-20. On 21-32: retrieval 3/9, answers 5/12. Fixed 3 retrieval misses, caused 2. See [02-hybrid](02-hybrid/README.md#results). |
 | 03 Reranking | 18/20 (90%) | 18/20 (90%) | Adds a local cross-encoder (MiniLM), questions 1-20; both misses are checker errors. On 21-32: retrieval 5/9, answers 6/12. See [03-reranking](03-reranking/README.md#results). |
 
+### Same pipelines, one Article per chunk
+
+The table above uses fixed-size chunks cut page by page. [`common/article_chunking.py`](common/article_chunking.py) cuts at each Article instead, starts every piece with the Article number and title, and leaves out the contents pages and amendment footnotes. Models, prompt, top 5 and the 1000-character limit are unchanged. One run each:
+
+| Technique | Retrieval 1-20 | Retrieval 21-32 | Answers 1-20 | Answers 21-32 |
+|-----------|----------------|-----------------|--------------|---------------|
+| 01 Basic | 17 → 19 / 20 | 1 → **6** / 9 | 18 → 18 / 20 | 6 → 6 / 12 |
+| 02 Hybrid | 16 → 19 / 20 | 3 → 2 / 9 | 18 → 18 / 20 | 5 → 4 / 12 |
+| 03 Reranking | 18 → **20** / 20 | 5 → **6** / 9 | 18 → **19** / 20 | 6 → 6 / 12 |
+
+- **Better chunks did more for plain vector search than hybrid search or reranking had.** Its retrieval on the harder questions went from 1/9 to 6/9.
+- **Hybrid search is now worse than vectors alone.** BM25 ranks several of the right Articles low (45th to 75th), and RRF gives both lists equal weight.
+- **Answers on the harder questions did not improve.** With reranking, #24, #26 and #27 have all their evidence and are still marked wrong, so the prompt or the model is the next thing to look at.
+- Part of the gain on 1-20 comes from the checker, which looks for an Article number that every chunk now carries. Checked against exact quotes instead, 01 and 02 each gain one question and 03 gains none.
+
+```bash
+CHUNKING=articles python 01-basic/rag.py --build      # separate index, the page-based one is kept
+CHUNKING=articles python eval/evaluate.py 03-reranking
+```
+
+Why 1000 characters: it is a common default, kept here so that only the cut points change. It holds 319 of the 501 Articles (64%) whole; the median Article is 758 characters and the longest 7829. A limit of 2000 would hold 90%.
+
 ## License
 
 MIT

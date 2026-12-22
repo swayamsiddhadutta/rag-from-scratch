@@ -7,6 +7,7 @@ Pipeline:
 Usage:
     python 01-basic/rag.py --build                 # index the PDF (once)
     python 01-basic/rag.py "Which Article abolishes untouchability?"
+    CHUNKING=articles python 01-basic/rag.py --build   # one Article per chunk
 """
 import argparse
 import sys
@@ -17,11 +18,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import chromadb  # noqa: E402
 
 from common import config, llm  # noqa: E402
+from common.article_chunking import chunk_articles  # noqa: E402
 from common.chunking import chunk_pages  # noqa: E402
 from common.pdf_loader import load_pages  # noqa: E402
 
 DB_DIR = Path(__file__).resolve().parent / "chroma_db"
 COLLECTION = f"constitution_{config.LLM_PROVIDER}"  # embeddings differ per provider
+if config.CHUNKING == "articles":
+    COLLECTION += "_articles"
 TOP_K = 5
 
 SYSTEM_PROMPT = (
@@ -39,7 +43,8 @@ def _collection():
 
 def build_index(chunk_size: int = 1000, overlap: int = 200) -> int:
     pages = load_pages()
-    chunks = chunk_pages(pages, size=chunk_size, overlap=overlap)
+    split = chunk_articles if config.CHUNKING == "articles" else chunk_pages
+    chunks = split(pages, size=chunk_size, overlap=overlap)
     print(f"{len(pages)} pages -> {len(chunks)} chunks. Embedding...")
 
     client = chromadb.PersistentClient(path=str(DB_DIR))
@@ -52,7 +57,7 @@ def build_index(chunk_size: int = 1000, overlap: int = 200) -> int:
         ids=[c.id for c in chunks],
         documents=[c.text for c in chunks],
         embeddings=vectors,
-        metadatas=[{"page": c.page} for c in chunks],
+        metadatas=[getattr(c, "metadata", None) or {"page": c.page} for c in chunks],
     )
     print(f"Indexed {collection.count()} chunks into {DB_DIR}")
     return collection.count()
