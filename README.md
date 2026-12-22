@@ -27,6 +27,33 @@ and "how does X relate to Y" questions reward graph-based approaches.
 | 05 | [`05-agentic`](05-agentic) | Agentic RAG | LLM decides when/what to retrieve; tool use; multi-hop | Planned |
 | 06 | [`06-graph`](06-graph) | GraphRAG | Entity/relationship extraction; graph traversal for connected questions | Planned |
 
+## How it fits together
+
+Each technique adds one step to the one before it. They share the same index and the same answer prompt.
+
+```mermaid
+flowchart TD
+    subgraph Indexing["Indexing (once)"]
+        PDF["Constitution PDF"] --> Split["Split into chunks<br/>by page or by Article"]
+        Split --> Embed["Embed each chunk"]
+        Embed --> DB[("Chroma index")]
+    end
+
+    Q["Question"] --> Vec["Vector search<br/>(meaning)"]
+    Q --> BM["BM25 keyword search<br/>(exact words)"]
+    DB --> Vec
+    DB --> BM
+
+    Vec -->|"01 basic: top 5"| Prompt["Prompt = rules + 5 chunks + question"]
+    Vec -->|top 20| RRF["Merge ranks (RRF)"]
+    BM -->|top 20| RRF
+    RRF -->|"02 hybrid: top 5"| Prompt
+    Vec -->|top 20| CE["Cross-encoder reranks<br/>both lists"]
+    BM -->|top 20| CE
+    CE -->|"03 reranking: top 5"| Prompt
+    Prompt --> LLM["LLM"] --> A["Answer with Article numbers"]
+```
+
 ## Stack
 
 - **Language:** Python 3.11+
@@ -89,7 +116,7 @@ The table above uses fixed-size chunks cut page by page. [`common/article_chunki
 
 - **Better chunks did more for plain vector search than hybrid search or reranking had.** Its retrieval on the harder questions went from 1/9 to 6/9.
 - **Hybrid search is now worse than vectors alone.** BM25 ranks several of the right Articles low (45th to 75th), and RRF gives both lists equal weight.
-- **Answers on the harder questions did not improve.** With reranking, #24, #26 and #27 have all their evidence and are still marked wrong, so the prompt or the model is the next thing to look at.
+- **Answers on the harder questions did not improve.** With reranking, #24, #26 and #27 have all their evidence and are still marked wrong, so the prompt or the model was the next thing to look at (see below).
 - Part of the gain on 1-20 comes from the checker, which looks for an Article number that every chunk now carries. Checked against exact quotes instead, 01 and 02 each gain one question and 03 gains none.
 
 ```bash
@@ -97,7 +124,31 @@ CHUNKING=articles python 01-basic/rag.py --build      # separate index, the page
 CHUNKING=articles python eval/evaluate.py 03-reranking
 ```
 
+```mermaid
+xychart-beta
+    title "Length of the 501 Articles"
+    x-axis "Characters" ["0-500", "500-1k", "1k-1.5k", "1.5k-2k", "2k-2.5k", "2.5k-3k", "3k-3.5k", "3.5k-4k", "over 4k"]
+    y-axis "Articles" 0 --> 180
+    bar [152, 167, 102, 30, 16, 15, 3, 7, 9]
+```
+
 Why 1000 characters: it is a common default, kept here so that only the cut points change. It holds 319 of the 501 Articles (64%) whole; the median Article is 758 characters and the longest 7829. A limit of 2000 would hold 90%.
+
+### Same passages, better answer prompt
+
+The first prompt only said: use the context, cite Articles, say you don't know if the answer is not there. The current one (`SYSTEM_PROMPT` in [`01-basic/rag.py`](01-basic/rag.py)) also asks for every condition, partial answers, and a correction when the question is based on a mistake. **The two tables above were measured with the first prompt.** Here both prompts got exactly the same retrieved passages, so retrieval is unchanged:
+
+| Technique | Chunks | Answers 1-20 | Answers 21-32 |
+|-----------|--------|--------------|---------------|
+| 01 Basic | Articles | 18 → 19 / 20 | 6 → **9** / 12 |
+| 02 Hybrid | Articles | 18 → 18 / 20 | 4 → 6 / 12 |
+| 03 Reranking | Articles | 19 → **20** / 20 | 6 → **9** / 12 |
+| 03 Reranking | Pages | 18 → 19 / 20 | 6 → 7 / 12 |
+
+- With reranking on Article chunks, #24, #26 and #27 are now right, in both of two runs. The other rows are one run each.
+- Not every change is a gain. With hybrid, #29 is right only because the model remembered Article 84, and #19 was lost. On page chunks, #29 went from right to wrong.
+- The prompt was tuned on questions 21-32, so 8 new questions were asked afterwards. Two "I don't know" answers became correct ones, and one became an overreach: the passages do not say whether voting is a fundamental right, but the answer says it is not.
+- **A prompt reduces answers from memory but does not stop them.** On #31 the model still used the 44th Amendment from memory in one of two runs.
 
 ## License
 

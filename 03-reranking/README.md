@@ -57,7 +57,7 @@ Retrieval improved clearly; answers barely moved.
 
 ## Where it breaks (and what the next folders fix)
 
-- **The LLM is now part of the problem.** On #24, #26 and #27 the evidence was retrieved and the answer was still incomplete or "I don't know". Better retrieval cannot fix those; a better prompt or model might.
+- **The LLM is now part of the problem.** On #24, #26 and #27 the evidence was retrieved and the answer was still incomplete or "I don't know". Better retrieval cannot fix those; a better prompt or model might. (Measured later: [a better prompt fixed all three](../README.md#same-passages-better-answer-prompt) on Article chunks.)
 - **Indirect references.** For #23 the reranker put Article 124 24th out of 30, because the passage never mentions the Comptroller. Reading one passage at a time cannot follow a link. **05-agentic** or **06-graph** can.
 - **Vocabulary.** "Rajya Sabha" is "Council of States" in the text. **04-query-rewriting** targets this.
 - **A web-search model on legal text** (#31). A larger or multilingual reranker, or an LLM as reranker, would show how much is left to gain.

@@ -28,11 +28,13 @@ if config.CHUNKING == "articles":
     COLLECTION += "_articles"
 TOP_K = 5
 
-SYSTEM_PROMPT = (
-    "You answer questions about the Constitution of India using only the context "
-    "provided. Cite the Article number(s) you rely on. If the context does not "
-    "contain the answer, say you don't know."
-)
+SYSTEM_PROMPT = """You answer questions about the Constitution of India using only the passages provided.
+- Every fact, Article number and date in your answer must be written in a passage. Do not add anything you remember, and do not guess from a passage about something else.
+- Check every passage, not only the first. Include each condition, ground and majority that answers the question. For a list, go Article by Article so that none is left out.
+- If the passages answer only part of the question, give that part and say which part they do not cover.
+- The question may be based on a mistake. If a passage shows that the thing asked about cannot happen or works differently, that is the answer: say so and give what the passage states.
+- Only if no passage does any of this, say you don't know because the passages do not cover it.
+- Cite the Article number(s) you rely on."""
 
 
 def _collection():
