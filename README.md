@@ -16,6 +16,33 @@ and "how does X relate to Y" questions reward graph-based approaches.
 - `python data/download.py` fetches the PDF into `data/` (see `data/README.md`)
 - `eval/questions.json` holds 32 questions (20 direct lookups, 12 harder ones) with known answers and the source Article(s)
 
+### How the document is structured
+
+The right-hand path follows one real rule, how a Supreme Court judge is removed, from top to bottom.
+
+```mermaid
+flowchart TD
+    C["Constitution of India"] --> Pre["Preamble"]
+    C --> Part["Parts I to XXII<br/>25 in this PDF, some lettered like IVA"]
+    C --> Sch["12 Schedules"]
+    C --> App["3 Appendices"]
+    Part --> Ch["Chapters<br/>only in Parts V, VI, XI, XII, XIV, XVII"]
+    Part --> Art["Articles 1 to 395<br/>501 with lettered ones like 21A"]
+    Ch --> Art
+    Art --> Cl["Clauses (1), (2), (3)"]
+    Cl --> Sub["Sub-clauses (a), (b), (c)"]
+    Cl --> Prov["Provisos and Explanations"]
+
+    Part -.-> E1["Part V: The Union"]
+    E1 -.-> E2["Chapter IV: The Union Judiciary"]
+    E2 -.-> E3["Article 124: Supreme Court"]
+    E3 -.-> E4["Clause (4): removal of a judge"]
+
+    style Art stroke-width:4px
+```
+
+The **Article** (thick border) is the unit used for chunking and for citations.
+
 ## Roadmap
 
 | # | Folder | Technique | What it teaches | Status |
