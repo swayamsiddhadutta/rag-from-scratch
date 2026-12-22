@@ -55,6 +55,16 @@ def chat(prompt: str, system: str | None = None) -> str:
     return response.choices[0].message.content or ""
 
 
+def chat_with_tools(messages: list[dict], tools: list[dict]):
+    """One step of a tool-using conversation. The reply holds either text or `tool_calls`."""
+    if config.LLM_PROVIDER != "openai":
+        raise NotImplementedError("Tool use is only implemented for LLM_PROVIDER=openai.")
+    response = _openai().chat.completions.create(
+        model=config.OPENAI_CHAT_MODEL, messages=messages, tools=tools, temperature=0
+    )
+    return response.choices[0].message
+
+
 def _embed_batch(texts: list[str]) -> list[list[float]]:
     if config.LLM_PROVIDER == "gemini":
         response = _gemini().models.embed_content(
