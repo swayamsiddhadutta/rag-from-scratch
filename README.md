@@ -22,7 +22,7 @@ and "how does X relate to Y" questions reward graph-based approaches.
 |---|--------|-----------|-----------------|--------|
 | 01 | [`01-basic`](01-basic) | Naive vector RAG | Chunking, embeddings, vector store, top-k retrieval, prompt stuffing | Implemented |
 | 02 | [`02-hybrid`](02-hybrid) | Hybrid search (BM25 + vectors) | Why keyword search still matters; fusion (RRF) | Implemented |
-| 03 | [`03-reranking`](03-reranking) | Retrieve-then-rerank | Cross-encoders vs bi-encoders; precision at the top | Planned |
+| 03 | [`03-reranking`](03-reranking) | Retrieve-then-rerank | Cross-encoders vs bi-encoders; precision at the top | Implemented |
 | 04 | [`04-query-rewriting`](04-query-rewriting) | Query rewriting (multi-query, HyDE) | Fixing bad questions before retrieval | Planned |
 | 05 | [`05-agentic`](05-agentic) | Agentic RAG | LLM decides when/what to retrieve; tool use; multi-hop | Planned |
 | 06 | [`06-graph`](06-graph) | GraphRAG | Entity/relationship extraction; graph traversal for connected questions | Planned |
@@ -75,6 +75,7 @@ A comparison table across all techniques will live here as each one is completed
 |-----------|--------------------|-----------------|-------|
 | 01 Basic | 17/20 (85%) | 18/20 (90%) | OpenAI `text-embedding-3-small` + `gpt-4o-mini`, questions 1-20. On the 12 harder ones (21-32): retrieval 1/9, answers 6/12. 2 real retrieval misses (Art. 21A, 324); 2 eval false misses. See [01-basic](01-basic/README.md#results). |
 | 02 Hybrid | 16/20 (80%) | 18/20 (90%) | Same models and chunks, questions 1-20. On 21-32: retrieval 3/9, answers 5/12. Fixed 3 retrieval misses, caused 2. See [02-hybrid](02-hybrid/README.md#results). |
+| 03 Reranking | 18/20 (90%) | 18/20 (90%) | Adds a local cross-encoder (MiniLM), questions 1-20; both misses are checker errors. On 21-32: retrieval 5/9, answers 6/12. See [03-reranking](03-reranking/README.md#results). |
 
 ## License
 

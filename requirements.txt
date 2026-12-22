@@ -4,4 +4,7 @@ faiss-cpu
 openai
 google-genai
 rank-bm25
+onnxruntime
+tokenizers>=1.0
+huggingface_hub
 python-dotenv
