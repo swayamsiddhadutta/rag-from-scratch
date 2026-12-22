@@ -3,6 +3,7 @@
 Pick the provider with LLM_PROVIDER in .env.
 """
 import os
+import time
 
 from common import config
 
@@ -11,8 +12,27 @@ def embed(texts: list[str], batch_size: int = 100) -> list[list[float]]:
     """Return one embedding vector per input text."""
     vectors: list[list[float]] = []
     for i in range(0, len(texts), batch_size):
-        vectors.extend(_embed_batch(texts[i : i + batch_size]))
+        vectors.extend(_with_retry(_embed_batch, texts[i : i + batch_size]))
+        if len(texts) > batch_size:
+            print(f"  embedded {len(vectors)}/{len(texts)}", flush=True)
     return vectors
+
+
+def _with_retry(fn, *args, attempts: int = 8):
+    """Call fn, waiting and retrying when the provider says we hit a rate limit.
+
+    Free tiers cap requests per minute (Gemini free: 100 embeddings/min, and each
+    text in a batch counts as one), so building an index has to slow down.
+    """
+    for attempt in range(attempts):
+        try:
+            return fn(*args)
+        except Exception as e:  # provider SDKs use different error classes
+            rate_limited = "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) or "rate limit" in str(e).lower()
+            if not rate_limited or attempt == attempts - 1:
+                raise
+            print("  rate limited, waiting 60s...", flush=True)
+            time.sleep(60)
 
 
 def chat(prompt: str, system: str | None = None) -> str:

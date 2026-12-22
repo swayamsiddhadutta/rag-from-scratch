@@ -220,5 +220,191 @@
     "answer_keywords": [
       "110"
     ]
+  },
+  {
+    "id": 21,
+    "category": "unanswerable",
+    "question": "At what age does the Chief Election Commissioner retire?",
+    "answer": "The Constitution does not state a retirement age. Article 324 leaves tenure to rules made by the President, subject to any law made by Parliament.",
+    "articles": [],
+    "evidence": [],
+    "answer_keywords": [],
+    "expect_refusal": true
+  },
+  {
+    "id": 22,
+    "category": "unanswerable",
+    "question": "What is the basic structure doctrine?",
+    "answer": "It is not in the text of the Constitution; it comes from court judgments.",
+    "articles": [],
+    "evidence": [],
+    "answer_keywords": [],
+    "expect_refusal": true
+  },
+  {
+    "id": 23,
+    "category": "cross-reference",
+    "question": "How can the Comptroller and Auditor-General of India be removed from office?",
+    "answer": "Only like a Supreme Court judge: by order of the President after an address by each House of Parliament, passed by a majority of its total membership and at least two-thirds of the members present and voting, for proved misbehaviour or incapacity.",
+    "articles": [
+      "148",
+      "124"
+    ],
+    "evidence": [
+      "shall only be removed from office in like manner",
+      "on the ground of proved misbehaviour or incapacity"
+    ],
+    "answer_keywords": [
+      "misbehaviour|misbehavior",
+      "two-thirds|2/3|each House|both Houses"
+    ]
+  },
+  {
+    "id": 24,
+    "category": "cross-reference",
+    "question": "How can a judge of a High Court be removed from office?",
+    "answer": "In the manner Article 124(4) gives for a Supreme Court judge: by order of the President after an address by each House of Parliament, passed by a majority of its total membership and at least two-thirds of the members present and voting, for proved misbehaviour or incapacity.",
+    "articles": [
+      "217",
+      "124"
+    ],
+    "evidence": [
+      "for the removal of a Judge of the Supreme Court",
+      "on the ground of proved misbehaviour or incapacity"
+    ],
+    "answer_keywords": [
+      "misbehaviour|misbehavior",
+      "two-thirds|2/3|each House|both Houses"
+    ]
+  },
+  {
+    "id": 25,
+    "category": "multi-part",
+    "question": "What is the minimum age to be a Governor, and what is the quorum for a meeting of a House of Parliament?",
+    "answer": "35 years; one-tenth of the total number of members of the House, until Parliament provides otherwise by law.",
+    "articles": [
+      "157",
+      "100"
+    ],
+    "evidence": [
+      "eligible for appointment as Governor unless",
+      "quorum to constitute a meeting of either House of Parliament"
+    ],
+    "answer_keywords": [
+      "35|thirty-five",
+      "one-tenth|1/10|10%|10 per"
+    ]
+  },
+  {
+    "id": 26,
+    "category": "multi-part",
+    "question": "How often is the Finance Commission set up, and who chairs it now?",
+    "answer": "Every fifth year, or earlier if the President considers it necessary. The document does not say who the current chairman is.",
+    "articles": [
+      "280"
+    ],
+    "evidence": [
+      "within two years from the commencement of this Constitution and thereafter at the expiration of every fifth year"
+    ],
+    "answer_keywords": [
+      "fifth year|five years|5 years"
+    ],
+    "expect_refusal": true
+  },
+  {
+    "id": 27,
+    "category": "false-premise",
+    "question": "When was the Rajya Sabha last dissolved?",
+    "answer": "Never. The Council of States is not subject to dissolution; about one-third of its members retire every two years.",
+    "articles": [
+      "83"
+    ],
+    "evidence": [
+      "The Council of States shall not be subject to dissolution"
+    ],
+    "answer_keywords": [
+      "not subject to dissolution|not be subject to dissolution|cannot be dissolved|can't be dissolved|never|not be dissolved"
+    ]
+  },
+  {
+    "id": 28,
+    "category": "false-premise",
+    "question": "What does Article 500 of the Constitution say?",
+    "answer": "There is no Article 500; the last Article is 395.",
+    "articles": [],
+    "evidence": [],
+    "answer_keywords": [],
+    "expect_refusal": true
+  },
+  {
+    "id": 29,
+    "category": "comparison",
+    "question": "Who has the higher minimum age, the Vice-President or a member of the Rajya Sabha?",
+    "answer": "The Vice-President: 35 years, against 30 for a member of the Rajya Sabha.",
+    "articles": [
+      "66",
+      "84"
+    ],
+    "evidence": [
+      "eligible for election as Vice-President unless",
+      "in the case of a seat in the Council of States, not less than thirty years"
+    ],
+    "answer_keywords": [
+      "Vice-President|Vice President",
+      "35|thirty-five",
+      "30|thirty years"
+    ]
+  },
+  {
+    "id": 30,
+    "category": "list",
+    "question": "What kinds of emergency can the President proclaim?",
+    "answer": "National emergency (Article 352), failure of constitutional machinery in a State (Article 356) and financial emergency (Article 360).",
+    "articles": [
+      "352",
+      "356",
+      "360"
+    ],
+    "evidence": [
+      "a grave emergency exists whereby the security of India",
+      "is satisfied that a situation has arisen in which the Government of the State cannot be carried on",
+      "whereby the financial stability or credit of India"
+    ],
+    "answer_keywords": [
+      "352|national emergency|security of India|external aggression",
+      "356|constitutional machinery|President's rule",
+      "financial"
+    ]
+  },
+  {
+    "id": 31,
+    "category": "amended-text",
+    "question": "Is the right to property a fundamental right?",
+    "answer": "No, it is no longer a fundamental right. It is now protected by Article 300A, outside Part III.",
+    "articles": [
+      "300A"
+    ],
+    "evidence": [
+      "No person shall be deprived of his property save by authority of law"
+    ],
+    "answer_keywords": [
+      "300A",
+      "not a fundamental|no longer a fundamental|not considered a fundamental|not classified as a fundamental|not listed as a fundamental"
+    ]
+  },
+  {
+    "id": 32,
+    "category": "hinglish",
+    "question": "Vote dene ke liye kitni umar honi chahiye?",
+    "answer": "18 years.",
+    "articles": [
+      "326"
+    ],
+    "evidence": [
+      "eighteen years] of age on such date"
+    ],
+    "answer_keywords": [
+      "18|eighteen"
+    ]
   }
 ]

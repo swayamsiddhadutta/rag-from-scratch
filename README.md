@@ -14,7 +14,7 @@ great stress test for retrieval: exact article numbers reward keyword search, pa
 and "how does X relate to Y" questions reward graph-based approaches.
 
 - `python data/download.py` fetches the PDF into `data/` (see `data/README.md`)
-- `eval/questions.json` holds 20 questions with known answers and the source Article(s)
+- `eval/questions.json` holds 32 questions (20 direct lookups, 12 harder ones) with known answers and the source Article(s)
 
 ## Roadmap
 
@@ -73,7 +73,7 @@ A comparison table across all techniques will live here as each one is completed
 
 | Technique | Retrieval hit-rate | Answer accuracy | Notes |
 |-----------|--------------------|-----------------|-------|
-| 01 Basic | - | - | |
+| 01 Basic | 17/20 (85%) | 18/20 (90%) | OpenAI `text-embedding-3-small` + `gpt-4o-mini`, questions 1-20. On the 12 harder ones (21-32): retrieval 1/9, answers 6/12. 2 real retrieval misses (Art. 21A, 324); 2 eval false misses. See [01-basic](01-basic/README.md#results). |
 
 ## License
 
