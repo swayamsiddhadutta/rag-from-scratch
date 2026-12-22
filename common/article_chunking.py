@@ -106,6 +106,18 @@ def find_parts(body: str) -> list[tuple[int, str]]:
     return [(m.start(), m[1]) for m in re.finditer(r"(?m)^[ \t]*(?:\d\[)?PART ([IVX]+[A-Z]?)\s*$", body)]
 
 
+def full_articles(pages: list[Page]) -> dict[str, dict]:
+    """Every Article in one piece, by number: {"21A": {"text": ..., "page": ...}}."""
+    body, starts, used = _join({p.number: p.text for p in pages}, BODY_PAGES)
+    articles = find_articles(body)
+    ends = [start for start, _, _ in articles[1:]] + [len(body)]
+    return {
+        number: {"text": f"Article {number}: {title}\n{body[start:end].strip()}",
+                 "page": used[bisect_right(starts, start) - 1]}
+        for (start, number, title), end in zip(articles, ends)
+    }
+
+
 def chunk_articles(pages: list[Page], size: int = 1000, overlap: int = 200) -> list[ArticleChunk]:
     by_number = {p.number: p.text for p in pages}
     chunks: list[ArticleChunk] = []

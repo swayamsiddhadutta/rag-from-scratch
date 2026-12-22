@@ -406,5 +406,78 @@
     "answer_keywords": [
       "18|eighteen"
     ]
+  },
+  {
+    "id": 33,
+    "category": "split-article",
+    "question": "How are Supreme Court judges appointed, what qualifications do they need, and how are they removed?",
+    "answer": "Appointed by the President by warrant under his hand and seal. They must be a citizen of India who has been a High Court judge for five years, or a High Court advocate for ten years, or a distinguished jurist in the President's opinion. Removed by order of the President after an address by each House of Parliament (a majority of its total membership and two-thirds of those present and voting) for proved misbehaviour or incapacity.",
+    "articles": [
+      "124"
+    ],
+    "evidence": [
+      "has been for at least five years a Judge of a High Court",
+      "in the opinion of the President, a distinguished jurist",
+      "on the ground of proved misbehaviour or incapacity"
+    ],
+    "answer_keywords": [
+      "five years|5 years",
+      "distinguished jurist",
+      "misbehaviour|misbehavior"
+    ]
+  },
+  {
+    "id": 34,
+    "category": "split-article",
+    "question": "How is a proclamation of financial emergency approved and what can the Union do under it?",
+    "answer": "Both Houses of Parliament must approve it within two months. The Union can direct States to follow canons of financial propriety, have salaries and allowances reduced (including those of judges), and have State Money Bills reserved for the President.",
+    "articles": [
+      "360"
+    ],
+    "evidence": [
+      "shall cease to operate at the expiration of two months",
+      "a provision requiring the reduction of salaries and allowances",
+      "a provision requiring all Money Bills or other Bills"
+    ],
+    "answer_keywords": [
+      "two months|2 months",
+      "salaries|salary",
+      "Money Bill"
+    ]
+  },
+  {
+    "id": 35,
+    "category": "split-article",
+    "question": "How is a proclamation of national emergency approved, renewed and revoked?",
+    "answer": "Both Houses must approve it within one month by a majority of total membership and two-thirds of those present and voting. Each approval lasts six months. The President can revoke it, and must do so if the Lok Sabha passes a resolution disapproving it; one-tenth of its members can ask for a special sitting to consider that.",
+    "articles": [
+      "352"
+    ],
+    "evidence": [
+      "cease to operate at the expiration of one month",
+      "signed by not less than one-tenth of the total number of members of the House of the People"
+    ],
+    "answer_keywords": [
+      "one month|1 month",
+      "six months|6 months",
+      "disapprov"
+    ]
+  },
+  {
+    "id": 36,
+    "category": "far-wording",
+    "question": "What is the longest that President's Rule can continue in a State, and what conditions apply after one year?",
+    "answer": "Three years. Beyond one year, a national Proclamation of Emergency must be in operation and the Election Commission must certify that elections in the State are difficult to hold.",
+    "articles": [
+      "356"
+    ],
+    "evidence": [
+      "for more than three years",
+      "the Election Commission certifies that the continuance in force"
+    ],
+    "answer_keywords": [
+      "three years|3 years",
+      "Election Commission"
+    ]
   }
 ]

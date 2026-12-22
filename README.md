@@ -14,7 +14,7 @@ great stress test for retrieval: exact article numbers reward keyword search, pa
 and "how does X relate to Y" questions reward graph-based approaches.
 
 - `python data/download.py` fetches the PDF into `data/` (see `data/README.md`)
-- `eval/questions.json` holds 32 questions (20 direct lookups, 12 harder ones) with known answers and the source Article(s)
+- `eval/questions.json` holds 36 questions (20 direct lookups, 16 harder ones) with known answers and the source Article(s)
 
 ### How the document is structured
 
@@ -50,6 +50,7 @@ The **Article** (thick border) is the unit used for chunking and for citations.
 | 01 | [`01-basic`](01-basic) | Naive vector RAG | Chunking, embeddings, vector store, top-k retrieval, prompt stuffing | Implemented |
 | 02 | [`02-hybrid`](02-hybrid) | Hybrid search (BM25 + vectors) | Why keyword search still matters; fusion (RRF) | Implemented |
 | 03 | [`03-reranking`](03-reranking) | Retrieve-then-rerank | Cross-encoders vs bi-encoders; precision at the top | Implemented |
+| 03b | [`03b-parent-document`](03b-parent-document) | Parent-document retrieval | Search small pieces, answer from whole Articles | Implemented |
 | 04 | [`04-query-rewriting`](04-query-rewriting) | Query rewriting (multi-query, HyDE) | Fixing bad questions before retrieval | Planned |
 | 05 | [`05-agentic`](05-agentic) | Agentic RAG | LLM decides when/what to retrieve; tool use; multi-hop | Planned |
 | 06 | [`06-graph`](06-graph) | GraphRAG | Entity/relationship extraction; graph traversal for connected questions | Planned |
@@ -71,13 +72,15 @@ flowchart TD
     DB --> Vec
     DB --> BM
 
-    Vec -->|"01 basic: top 5"| Prompt["Prompt = rules + 5 chunks + question"]
+    Vec -->|"01 basic: top 5"| Prompt["Prompt = rules + retrieved text + question"]
     Vec -->|top 20| RRF["Merge ranks (RRF)"]
     BM -->|top 20| RRF
     RRF -->|"02 hybrid: top 5"| Prompt
     Vec -->|top 20| CE["Cross-encoder reranks<br/>both lists"]
     BM -->|top 20| CE
     CE -->|"03 reranking: top 5"| Prompt
+    CE -->|top 5| Par["Swap each piece for<br/>its whole Article"]
+    Par -->|"03b parent-document"| Prompt
     Prompt --> LLM["LLM"] --> A["Answer with Article numbers"]
 ```
 
@@ -99,6 +102,7 @@ rag-from-scratch/
 ├── 01-basic/
 ├── 02-hybrid/
 ├── 03-reranking/
+├── 03b-parent-document/
 ├── 04-query-rewriting/
 ├── 05-agentic/
 └── 06-graph/
@@ -176,6 +180,18 @@ The first prompt only said: use the context, cite Articles, say you don't know i
 - Not every change is a gain. With hybrid, #29 is right only because the model remembered Article 84, and #19 was lost. On page chunks, #29 went from right to wrong.
 - The prompt was tuned on questions 21-32, so 8 new questions were asked afterwards. Two "I don't know" answers became correct ones, and one became an overreach: the passages do not say whether voting is a fundamental right, but the answer says it is not.
 - **A prompt reduces answers from memory but does not stop them.** On #31 the model still used the 44th Amendment from memory in one of two runs.
+
+### Whole Articles instead of pieces
+
+[`03b-parent-document`](03b-parent-document) finds pieces exactly as `03-reranking` does, then gives the LLM the whole Article each one came from. Four questions (33-36) were added because `03-reranking` fails on them. Three runs each, Article chunks, current prompt:
+
+| Technique | Answers 1-20 | Answers 21-32 | Answers 33-36 |
+|-----------|--------------|---------------|---------------|
+| 03 Reranking | 20, 20, 20 / 20 | 9, 9, 9 / 12 | 0, 0, 0 / 4 |
+| 03b Parent-document | 19, 19, 20 / 20 | 9, 9, 9 / 12 | **2, 2, 2** / 4 |
+
+- **It fixes answers built from half an Article, and nothing else.** The 32 earlier questions did not improve.
+- **It cannot help when the Article is never found**, as with #36 on President's Rule. That is a job for query rewriting.
 
 ## License
 
